@@ -17,6 +17,12 @@ jobs:
     steps:
       - uses: "actions/checkout@v7.0.1"
       - uses: "authzed/actions/setup-go@main"
+        with:
+          # Use the Go version from go.mod, like the build workflow, instead
+          # of the action's default. The pinned golangci-lint cannot read
+          # export data from newer Go releases.
+          go-version: ""
+          go-version-file: "go.mod"
       - name: "Lint Go"
         run: "go run mage.go lint:go"
       - uses: "chainguard-dev/actions/nodiff@main"
