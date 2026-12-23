@@ -58,14 +58,12 @@ func (c *CloudClient) ListPolicies(permissionsSystemID string) ([]models.Policy,
 		return nil, NewAPIError(respWithETag)
 	}
 
-	var listResp struct {
-		Items []models.Policy `json:"items"`
-	}
-	if err := json.NewDecoder(respWithETag.Response.Body).Decode(&listResp); err != nil {
-		return nil, fmt.Errorf("failed to decode response: %w", err)
+	body, err := io.ReadAll(respWithETag.Response.Body)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read response body: %w", err)
 	}
 
-	return listResp.Items, nil
+	return decodeListResponse[models.Policy](body)
 }
 
 // GetPolicy retrieves a policy by its ID

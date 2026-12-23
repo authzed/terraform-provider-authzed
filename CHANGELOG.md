@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **`authzed_policies` and `authzed_tokens` data sources decode list responses** - The list endpoints return a bare JSON array, but `ListPolicies` and `ListTokens` only accepted the wrapped `{"items": [...]}` form, so both data sources failed with `cannot unmarshal array into Go value of type struct { Items ... }`. This also broke the policy create recovery, which looks up a policy by name after a timeout or a 502/503/504. Both now accept a bare array first and fall back to the wrapped form, like roles and service accounts
+
 ## [0.7.0] - 2026-09-10
 
 First stable release of the 0.7 line. Identical code to [0.7.0-beta2]; see that entry

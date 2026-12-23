@@ -285,19 +285,7 @@ func (c *CloudClient) ListTokens(permissionsSystemID, serviceAccountID string) (
 		return nil, fmt.Errorf("failed to read response body: %w", err)
 	}
 
-	var listResp struct {
-		Items []models.TokenRequest `json:"items"`
-	}
-	if err := json.Unmarshal(body, &listResp); err != nil {
-		return nil, fmt.Errorf("failed to decode token list response: %w (response body: %s)", err, string(body))
-	}
-
-	// Validate the response structure
-	if listResp.Items == nil {
-		return []models.TokenRequest{}, nil // Return empty slice instead of nil
-	}
-
-	return listResp.Items, nil
+	return decodeListResponse[models.TokenRequest](body)
 }
 
 // UpdateToken updates an existing token using PUT
